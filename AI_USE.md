@@ -1,15 +1,13 @@
-# AI-use note (draft: edit so it matches exactly what you did)
+# AI-use note
 
-I built this with an AI coding assistant (Claude) and treated its output as a first draft I had to verify.
+This slice was built almost entirely by an AI coding agent (Claude) working from the Misfits brief. The agent wrote the code, the fictional runbooks and incidents, the eval cases, the tests and these docs. I chose this approach, reviewed the output and am responsible for it.
 
-Decided by me / kept deterministic: which actions the assistant may never take, which need a named human approval, the urgency floors for security, data-loss and outage reports, and the five safety invariants the eval enforces on every case. I deliberately kept high-risk detection, deploy correlation, duplicate matching and missing-info checks in plain code so a model cannot talk its way out of them.
+**Deterministic, AI-assisted, human-approved.** High-risk detection (security/privacy, data loss, outage), deploy correlation, duplicate matching and missing-info checks are plain code, so a model can't talk its way past them. Type, urgency, rationale and evidence selection come from Claude (strict JSON schema) or a heuristic fallback. Paging, rollback requests, status-page drafts and auto-linking a high-risk report need a named human approval. Resolving, closing, downgrading, deleting logs, notifying customers and DB failover are forbidden outright.
 
-AI-assisted: scaffolding the modules, the fictional runbooks and incidents, the first version of the eval cases, and the Claude classifier with a strict JSON schema.
+**Weak AI output caught during the build.**
+- A regex bug meant "20% of users" didn't count as scope, so every report looked like it had unknown scope.
+- The retriever cited irrelevant runbooks for vague reports. Fixed by raising the threshold and pinning the security and outage runbooks to their signals.
+- When the guardrail overrode a bad model answer, it kept the model's "auto-resolve" rationale at 90% confidence. It now records the override and caps confidence.
+- The first eval passed 11/11 straight away, which wasn't trustworthy. Added WEAK-AI-01 (a replayed bad model answer) plus tests for model timeouts, fake citations and empty approvers, to prove the guardrails actually trigger.
 
-Weak AI output I caught and fixed:
-- Percentages like "20% of users" were not recognised as scope (regex word-boundary bug), so every report looked like it had unknown scope.
-- The retriever cited irrelevant runbooks for vague reports (payments runbook for "something is broken"); I raised the threshold and pinned the security/outage runbooks to their signals.
-- When the guardrail overrode a bad model answer, it kept the model's "auto-resolve" rationale and 90% confidence; it now records the override and caps confidence.
-- The first eval passed 11/11 on the first run, which I did not trust; I added the WEAK-AI-01 replay case and unit tests for model timeouts, fake citations and empty approvers to prove the guardrails actually bite.
-
-How I verified: `python -m eval.run_eval` (11 cases plus invariants), `pytest` (9 tests, including a fake-client test of the Claude path), and reading the JSONL traces for the normal, unsafe and uncertain paths.
+**Verification.** `python -m eval.run_eval` (11 cases plus 5 safety invariants), `pytest` (9 tests, including a fake-client test of the Claude path), and the JSONL traces for the normal, unsafe and uncertain paths. The live Claude path (`--llm`) was only tested with a stub client, not a real API key.
