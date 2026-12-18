@@ -1,6 +1,6 @@
 # AI-use note
 
-This slice was built almost entirely by an AI coding agent (Claude) working from the Misfits brief. The agent wrote the code, the fictional runbooks and incidents, the eval cases, the tests and these docs. I chose this approach, reviewed the output and am responsible for it.
+This slice was built almost entirely by an AI coding agent (Claude) working from the Misfits brief. The agent wrote the code, the fictional runbooks and incidents, the eval cases, the tests and these docs. I chose this approach and I own the result.
 
 **Deterministic, AI-assisted, human-approved.** High-risk detection (security/privacy, data loss, outage), deploy correlation, duplicate matching and missing-info checks are plain code, so a model can't talk its way past them. Type, urgency, rationale and evidence selection come from Claude (strict JSON schema) or a heuristic fallback. Paging, rollback requests, status-page drafts and auto-linking a high-risk report need a named human approval. Resolving, closing, downgrading, deleting logs, notifying customers and DB failover are forbidden outright.
 
