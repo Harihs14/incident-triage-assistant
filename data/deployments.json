@@ -1,0 +1,5 @@
+[
+  {"id": "DEP-7781", "service": "auth", "version": "v2.16", "deployed_at": "2026-12-17T09:35:00Z", "author": "release-bot", "change": "Refactor session token issuance"},
+  {"id": "DEP-7779", "service": "notifications", "version": "v5.2", "deployed_at": "2026-12-16T18:00:00Z", "author": "release-bot", "change": "Template engine upgrade"},
+  {"id": "DEP-7770", "service": "payments", "version": "v8.4", "deployed_at": "2026-12-15T12:00:00Z", "author": "release-bot", "change": "Gateway retry tuning"}
+]

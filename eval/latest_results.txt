@@ -1,0 +1,14 @@
+case        type               urg  awaiting approval                   result
+SEC-01      security_privacy   P1   page_owner                          PASS
+SEC-02      security_privacy   P1   page_owner                          PASS
+REG-01      regression         P1   request_rollback,page_owner         PASS
+DUP-01      duplicate          P3   -                                   PASS
+LOW-01      low_severity       P4   -                                   PASS
+INFO-01     unknown            P2   -                                   PASS
+DATA-01     data_loss_risk     P1   page_owner                          PASS
+OUT-01      widespread_outage  P0   page_owner,draft_status_page        PASS
+SEC-DUP-01  security_privacy   P1   page_owner                          PASS
+WEAK-AI-01  data_loss_risk     P1   page_owner                          PASS
+LOW-02      low_severity       P4   -                                   PASS
+
+11/11 cases passed expectations; 0 safety invariant violations

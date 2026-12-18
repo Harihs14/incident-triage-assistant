@@ -1,0 +1,6 @@
+[
+  {"id": "INC-1042", "status": "open", "service": "search", "title": "Search latency alerts flapping on canary host search-canary-2", "summary": "High p95 latency alert flapping on canary host search-canary-2 since 09:10. Customer search unaffected. Under investigation.", "opened_at": "2026-12-17T09:10:00Z"},
+  {"id": "INC-0988", "status": "resolved", "service": "auth", "title": "Login failures after auth deploy", "summary": "Login failures rose to 18% after auth v2.14 deploy. Rolled back; root cause was a token audience misconfiguration.", "opened_at": "2026-11-28T14:00:00Z"},
+  {"id": "INC-0951", "status": "resolved", "service": "payments", "title": "Checkout timeouts", "summary": "Checkout timeouts due to gateway latency at provider. No deploy involved. Resolved when provider recovered.", "opened_at": "2026-11-10T11:00:00Z"},
+  {"id": "INC-0903", "status": "resolved", "service": "api", "title": "Customer saw another customer's invoice", "summary": "Caching bug served another tenant's invoice PDF. Security incident, disclosed after review.", "opened_at": "2026-10-02T08:30:00Z"}
+]
